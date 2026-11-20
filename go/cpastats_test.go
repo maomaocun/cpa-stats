@@ -818,7 +818,6 @@ func TestTuiSmallScreens(t *testing.T) {
 		}
 		s.SetSize(wh[0], wh[1])
 		app := &tuiApp{screen: s, db: db, winIdx: 1, refreshS: 2}
-		app.modal = &tuiModal{title: "m", lines: []string{"line1", "line2"}}
 		app.draw()
 		s.Show()
 		cells, w, h := s.GetContents()
@@ -833,6 +832,25 @@ func TestTuiSmallScreens(t *testing.T) {
 		}
 		if !strings.Contains(flat.String(), "1-7 window") {
 			t.Fatalf("footer missing at %dx%d", wh[0], wh[1])
+		}
+
+		// detail modal is fullscreen: it covers the footer too, so the
+		// dashboard footer is hidden while open and modal lines render instead
+		app.modal = &tuiModal{title: "m", lines: []string{"line1", "line2"}}
+		app.draw()
+		s.Show()
+		cells, w, h = s.GetContents()
+		flat.Reset()
+		for y := 0; y < h; y++ {
+			for x := 0; x < w; x++ {
+				if c := cells[y*w+x]; len(c.Runes) > 0 {
+					flat.WriteRune(c.Runes[0])
+				}
+			}
+			flat.WriteByte('\n')
+		}
+		if !strings.Contains(flat.String(), "line1") {
+			t.Fatalf("modal content missing at %dx%d", wh[0], wh[1])
 		}
 		s.Fini()
 	}

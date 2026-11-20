@@ -12,8 +12,9 @@
 //   ↑↓/j/k    select a row (mouse wheel scrolls; click selects)
 //   ←→/h/l    switch right-hand tabs
 //   tab       cycle focus between panels
-//   enter     detail modal (request or credential); on models/sessions rows
-//             filters everything to that value (again to clear)
+//   enter     fullscreen detail view (request or credential); on
+//             models/sessions rows filters everything to that value
+//             (again to clear)
 //   f         filter (model substring)
 //   s         cycle model-table sort (req→in→out→tps→lat)
 //   e         export the current window rows to a CSV file in cwd
@@ -921,9 +922,9 @@ func (a *tuiApp) draw() {
 		"1-7 window · ←→ tab · tab focus · ↑↓ select · enter detail/filter · "+
 			"f filter · s sort · e export · p pause · r refresh · q quit")
 
-	// detail modal overlays everything
+	// detail modal overlays everything (fullscreen)
 	if a.modal != nil {
-		mx, my, mw, mh := modalBox(s, a.modal.title, 0.8, 0.7)
+		mx, my, mw, mh := modalBox(s, a.modal.title, 1.0, 1.0)
 		maxScroll := len(a.modal.lines) - mh
 		if maxScroll < 0 {
 			maxScroll = 0

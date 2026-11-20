@@ -222,10 +222,10 @@ func modalBox(s tcell.Screen, title string, maxWFrac, maxHFrac float64) (x, y, w
 	sw, sh := s.Size()
 	w = int(float64(sw) * maxWFrac)
 	h = int(float64(sh) * maxHFrac)
-	if w > 110 {
+	if maxWFrac < 1 && w > 110 {
 		w = 110
 	}
-	if h > sh-4 {
+	if maxHFrac < 1 && h > sh-4 {
 		h = sh - 4
 	}
 	if w < 40 {
